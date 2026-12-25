@@ -1,176 +1,302 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced ASCII Generator</title>
+<title>Living ASCII Art Generator</title>
+
 <style>
-:root {
-  --bg:#090b12;--panel:#121622;--panel2:#1b2232;
-  --text:#edf1fa;--muted:#929db2;--accent:#9b7bff;
-  --border:#293247;
-}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+:root{
+  --bg:#080a12;
+  --panel:#121725;
+  --panel2:#1b2232;
+  --border:#2b354a;
+  --text:#f1f3fa;
+  --muted:#9ba6bb;
+  --accent:#9b7bff;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
 header{text-align:center;padding:25px 15px 12px}
 header h1{margin:0 0 8px;font-size:27px}
 header p{color:var(--muted);font-size:13px;margin:0}
-.container{max-width:1400px;margin:auto;padding:18px;display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:17px;min-width:0}
+.container{
+  max-width:1450px;
+  margin:auto;
+  padding:18px;
+  display:grid;
+  grid-template-columns:320px minmax(0,1fr);
+  gap:18px;
+}
+.panel{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
+  min-width:0;
+}
 h2{font-size:16px;margin:0 0 17px}
-.section{margin-bottom:18px}
-label{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#c8d0df;margin-bottom:8px}
+.section{margin-bottom:17px}
+label{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  color:#d3d9e7;
+  font-size:12px;
+  margin-bottom:8px;
+}
 input[type=range]{width:100%;accent-color:var(--accent)}
-select{width:100%;padding:10px;background:var(--panel2);color:white;border:1px solid var(--border);border-radius:8px}
-input[type=color]{width:100%;height:35px;background:var(--panel2);border:1px solid var(--border);border-radius:7px}
-button{border:0;border-radius:8px;padding:11px 13px;background:var(--accent);color:white;font-weight:bold;cursor:pointer}
-button.secondary{background:#30394e}
+select{
+  width:100%;
+  background:var(--panel2);
+  color:white;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:10px;
+}
+input[type=color]{
+  width:100%;
+  height:35px;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:7px;
+}
+button{
+  width:100%;
+  border:0;
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  padding:11px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:7px;
+}
+button.secondary{background:#29344b}
 button:disabled{opacity:.4;cursor:not-allowed}
-.full{width:100%;margin-top:7px}
-.upload{display:block;text-align:center;padding:22px 10px;border:2px dashed #414c67;border-radius:10px;color:var(--muted);cursor:pointer}
+.upload{
+  display:block;
+  padding:22px 10px;
+  border:2px dashed #46516c;
+  border-radius:10px;
+  text-align:center;
+  color:var(--muted);
+  cursor:pointer;
+}
 .upload:hover{border-color:var(--accent)}
 .upload input{display:none}
-.checkbox{display:flex;align-items:center;gap:9px;margin:12px 0}
-.checkbox input{accent-color:var(--accent)}
-.preview-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.preview-top h2{margin:0}
+.check{
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+  margin:12px 0;
+  font-size:12px;
+}
+.check input{accent-color:var(--accent)}
+.preview-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
 .status{font-size:12px;color:var(--muted)}
-.preview{min-height:420px;max-height:75vh;overflow:auto;background:#050609;border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;align-items:center;justify-content:center}
-#outputCanvas{display:block;max-width:100%;height:auto;image-rendering:auto}
-.placeholder{color:var(--muted);text-align:center;padding:35px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1;min-width:120px}
-.note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:13px}
-@media(max-width:800px){.container{grid-template-columns:1fr}.preview{min-height:280px}}
+.preview{
+  width:100%;
+  min-height:420px;
+  margin-top:12px;
+  background:#030407;
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:10px;
+}
+#outputCanvas{
+  display:block;
+  max-width:100%;
+  height:auto;
+  flex-shrink:0;
+}
+.placeholder{color:#7f8aa0;text-align:center;padding:35px}
+.actions{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:12px;
+}
+.actions button{margin:0}
+.note{
+  font-size:11px;
+  line-height:1.6;
+  color:var(--muted);
+  margin-top:13px;
+}
+@media(max-width:850px){
+  .container{grid-template-columns:1fr}
+  .preview{min-height:280px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<h1>Advanced ASCII Generator</h1>
-<p>Convert any image into detailed ASCII artwork.</p>
+  <h1>Living ASCII Art Generator</h1>
+  <p>Turn your images into animated, floating ASCII artwork.</p>
 </header>
 
 <div class="container">
 
 <aside class="panel">
-<h2>Image & Settings</h2>
+  <h2>Image & Settings</h2>
 
-<div class="section">
-<label>Upload Image</label>
-<label class="upload" for="fileInput">
-<span id="uploadText">Click here or drop an image</span>
-<input type="file" id="fileInput" accept="image/*">
-</label>
-</div>
+  <div class="section">
+    <label>Upload Image</label>
+    <label class="upload" for="fileInput">
+      <span id="fileName">Click or drag an image here</span>
+      <input type="file" id="fileInput" accept="image/*">
+    </label>
+  </div>
 
-<div class="section">
-<label>Resolution <span id="resolutionValue">150</span></label>
-<input id="resolution" type="range" min="40" max="320" value="150">
-</div>
+  <div class="section">
+    <label>Resolution <span id="resolutionValue">130</span></label>
+    <input type="range" id="resolution" min="40" max="220" value="130">
+  </div>
 
-<div class="section">
-<label>Character Width <span id="widthValue">100%</span></label>
-<input id="cellWidth" type="range" min="35" max="100" value="100">
-</div>
+  <div class="section">
+    <label>Character Width <span id="widthValue">75%</span></label>
+    <input type="range" id="cellWidth" min="40" max="100" value="75">
+  </div>
 
-<div class="section">
-<label>Character Height <span id="heightValue">100%</span></label>
-<input id="cellHeight" type="range" min="45" max="120" value="100">
-</div>
+  <div class="section">
+    <label>Character Height <span id="heightValue">85%</span></label>
+    <input type="range" id="cellHeight" min="45" max="110" value="85">
+  </div>
 
-<div class="section">
-<label>Font Size <span id="fontValue">10</span></label>
-<input id="fontSize" type="range" min="5" max="20" value="10">
-</div>
+  <div class="section">
+    <label>Font Size <span id="fontValue">10</span></label>
+    <input type="range" id="fontSize" min="5" max="18" value="10">
+  </div>
 
-<div class="section">
-<label>Character Set</label>
-<select id="charSet">
-<option value=" .:-=+*#%@">Standard</option>
-<option value=" .'`^,:;Il!i><~+_-?][}{1)(|/\tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$">Detailed</option>
-<option value=" ░▒▓█">Block</option>
-<option value=" .oO@">Minimal</option>
-<option value=" 01">Binary</option>
-<option value=" .,:;irsXA253hMHGS#9B&@">Portrait</option>
-</select>
-</div>
+  <div class="section">
+    <label>Character Set</label>
+    <select id="charSet">
+      <option value=" .:-=+*#%@">Standard</option>
+      <option value=" .,:;irsXA253hMHGS#9B&@">Detailed</option>
+      <option value=" ░▒▓█">Block</option>
+      <option value=" .oO@">Minimal</option>
+      <option value=" 01">Binary</option>
+      <option value=" .`'^,:;Il!i+-~_?][}{)(|/\\tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$">Ultra Detailed</option>
+    </select>
+  </div>
 
-<div class="section">
-<label>Brightness <span id="brightnessValue">0</span></label>
-<input id="brightness" type="range" min="-100" max="100" value="0">
-</div>
+  <div class="section">
+    <label>Brightness <span id="brightnessValue">0</span></label>
+    <input type="range" id="brightness" min="-100" max="100" value="0">
+  </div>
 
-<div class="section">
-<label>Contrast <span id="contrastValue">100</span></label>
-<input id="contrast" type="range" min="30" max="200" value="100">
-</div>
+  <div class="section">
+    <label>Contrast <span id="contrastValue">100</span></label>
+    <input type="range" id="contrast" min="30" max="200" value="100">
+  </div>
 
-<div class="section">
-<label>Color Mode</label>
-<select id="colorMode">
-<option value="original">Original Image Colors</option>
-<option value="monochrome">Monochrome</option>
-<option value="green">Matrix Green</option>
-<option value="purple">Purple</option>
-<option value="red">Red</option>
-</select>
-</div>
+  <div class="section">
+    <label>Animation Style</label>
+    <select id="animationType">
+      <option value="water">Water Wave</option>
+      <option value="floating">Floating Characters</option>
+      <option value="ripple">Water Ripple</option>
+      <option value="drift">Character Drift</option>
+      <option value="wave">Soft Wave</option>
+      <option value="static">No Animation</option>
+    </select>
+  </div>
 
-<div class="section">
-<label>Background Color</label>
-<input id="background" type="color" value="#050609">
-</div>
+  <div class="section">
+    <label>Animation Speed <span id="speedValue">5</span></label>
+    <input type="range" id="speed" min="1" max="15" value="5">
+  </div>
 
-<div class="section">
-<label>Text Color</label>
-<input id="textColor" type="color" value="#ffffff">
-</div>
+  <div class="section">
+    <label>Wave Intensity <span id="intensityValue">5</span></label>
+    <input type="range" id="intensity" min="0" max="15" value="5">
+  </div>
 
-<div class="section">
-<label>Animation Effect</label>
-<select id="animationType">
-<option value="reveal">Progressive Reveal</option>
-<option value="scan">Scan Line</option>
-<option value="fade">Fade Reveal</option>
-<option value="instant">Instant</option>
-</select>
-</div>
+  <div class="section">
+    <label>Wave Frequency <span id="frequencyValue">5</span></label>
+    <input type="range" id="frequency" min="1" max="15" value="5">
+  </div>
 
-<div class="section">
-<label>Animation Speed <span id="speedValue">5</span></label>
-<input id="speed" type="range" min="1" max="20" value="5">
-</div>
+  <div class="section">
+    <label>Color Mode</label>
+    <select id="colorMode">
+      <option value="original">Original Image Colors</option>
+      <option value="mono">Monochrome</option>
+      <option value="green">Matrix Green</option>
+      <option value="purple">Purple</option>
+      <option value="blue">Ocean Blue</option>
+      <option value="red">Red</option>
+    </select>
+  </div>
 
-<label class="checkbox"><input id="invert" type="checkbox"> Invert Brightness</label>
-<label class="checkbox"><input id="transparent" type="checkbox"> Transparent Background</label>
+  <div class="section">
+    <label>Background</label>
+    <input type="color" id="background" value="#030407">
+  </div>
 
-<button class="full" id="generateBtn">Generate ASCII</button>
-<button class="full secondary" id="playBtn" disabled>▶ Play Animation</button>
-<button class="full secondary" id="replayBtn" disabled>↻ Replay Animation</button>
+  <div class="section">
+    <label>Text Color</label>
+    <input type="color" id="textColor" value="#ffffff">
+  </div>
+
+  <label class="check">
+    <input type="checkbox" id="invert"> Invert Brightness
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="transparent"> Transparent Background
+  </label>
+
+  <button id="generateBtn">Generate ASCII Image</button>
+  <button id="playBtn" class="secondary" disabled>▶ Play Animation</button>
+  <button id="pauseBtn" class="secondary" disabled>Ⅱ Pause Animation</button>
+  <button id="resetBtn" class="secondary" disabled>↻ Restart Animation</button>
 </aside>
 
 <main class="panel">
-<div class="preview-top">
-<h2>ASCII Preview</h2>
-<span class="status" id="status">Upload an image to begin</span>
-</div>
+  <div class="preview-top">
+    <h2>Animated ASCII Preview</h2>
+    <span class="status" id="status">Upload an image</span>
+  </div>
 
-<div class="preview" id="preview">
-<div class="placeholder">Your ASCII artwork will appear here.</div>
-</div>
+  <div class="preview" id="preview">
+    <div class="placeholder">Your animated ASCII image will appear here.</div>
+  </div>
 
-<div class="actions">
-<button id="pngBtn" disabled>Download PNG</button>
-<button id="txtBtn" class="secondary" disabled>Download TXT</button>
-<button id="copyBtn" class="secondary" disabled>Copy ASCII</button>
-</div>
+  <div class="actions">
+    <button id="pngBtn" disabled>Download PNG</button>
+    <button id="txtBtn" class="secondary" disabled>Download TXT</button>
+    <button id="copyBtn" class="secondary" disabled>Copy ASCII</button>
+  </div>
 
-<p class="note">
-Higher resolution creates more detail. Smaller character width creates denser artwork.
-The animation is visible in the preview. PNG export saves the completed static artwork.
-</p>
+  <p class="note">
+    Water Wave creates a flowing water-like motion.
+    Ripple creates circular wave movement.
+    Floating moves individual characters gently.
+    Change the intensity and frequency to customize the movement.
+  </p>
 </main>
+
 </div>
 
 <canvas id="sourceCanvas" hidden></canvas>
@@ -182,365 +308,460 @@ The animation is visible in the preview. PNG export saves the completed static a
 const $ = id => document.getElementById(id);
 
 const sourceCanvas = $("sourceCanvas");
-const sourceCtx = sourceCanvas.getContext("2d", {willReadFrequently:true});
+const sourceCtx = sourceCanvas.getContext("2d", {
+  willReadFrequently:true
+});
 
 const outputCanvas = document.createElement("canvas");
 outputCanvas.id = "outputCanvas";
-const outputCtx = outputCanvas.getContext("2d");
-
-$("preview").appendChild(outputCanvas);
+const ctx = outputCanvas.getContext("2d");
 
 let image = null;
-let rows = [];
-let generated = false;
-let animationId = null;
+let grid = [];
+let animationFrame = null;
+let playing = false;
+let startTime = 0;
+let elapsedTime = 0;
 let settings = {};
 
-function readSettings() {
+function readSettings(){
   settings = {
-    resolution: Number($("resolution").value),
-    cellWidth: Number($("cellWidth").value)/100,
-    cellHeight: Number($("cellHeight").value)/100,
-    font: Number($("fontSize").value),
-    chars: $("charSet").value,
-    brightness: Number($("brightness").value),
-    contrast: Number($("contrast").value),
-    color: $("colorMode").value,
-    background: $("background").value,
-    textColor: $("textColor").value,
-    animation: $("animationType").value,
-    speed: Number($("speed").value),
-    invert: $("invert").checked,
-    transparent: $("transparent").checked
+    resolution:+$("resolution").value,
+    cellWidth:+$("cellWidth").value/100,
+    cellHeight:+$("cellHeight").value/100,
+    font:+$("fontSize").value,
+    chars:$("charSet").value,
+    brightness:+$("brightness").value,
+    contrast:+$("contrast").value,
+    animation:$("animationType").value,
+    speed:+$("speed").value,
+    intensity:+$("intensity").value,
+    frequency:+$("frequency").value,
+    color:$("colorMode").value,
+    background:$("background").value,
+    textColor:$("textColor").value,
+    invert:$("invert").checked,
+    transparent:$("transparent").checked
   };
 
-  $("resolutionValue").textContent = settings.resolution;
-  $("widthValue").textContent = Math.round(settings.cellWidth*100)+"%";
-  $("heightValue").textContent = Math.round(settings.cellHeight*100)+"%";
-  $("fontValue").textContent = settings.font;
-  $("brightnessValue").textContent = settings.brightness;
-  $("contrastValue").textContent = settings.contrast;
-  $("speedValue").textContent = settings.speed;
+  $("resolutionValue").textContent=settings.resolution;
+  $("widthValue").textContent=Math.round(settings.cellWidth*100)+"%";
+  $("heightValue").textContent=Math.round(settings.cellHeight*100)+"%";
+  $("fontValue").textContent=settings.font;
+  $("brightnessValue").textContent=settings.brightness;
+  $("contrastValue").textContent=settings.contrast;
+  $("speedValue").textContent=settings.speed;
+  $("intensityValue").textContent=settings.intensity;
+  $("frequencyValue").textContent=settings.frequency;
 }
 
-function stopAnimation() {
-  if(animationId !== null) {
-    cancelAnimationFrame(animationId);
-    animationId = null;
+function stopLoop(){
+  playing=false;
+  if(animationFrame!==null){
+    cancelAnimationFrame(animationFrame);
+    animationFrame=null;
   }
 }
 
-function loadImage(file) {
-  if(!file || !file.type.startsWith("image/")) {
-    $("status").textContent = "Please select a valid image";
+function loadImage(file){
+  if(!file || !file.type.startsWith("image/")){
+    $("status").textContent="Please select a valid image";
     return;
   }
 
-  const url = URL.createObjectURL(file);
-  const img = new Image();
+  const url=URL.createObjectURL(file);
+  const img=new Image();
 
-  img.onload = () => {
-    image = img;
-    $("uploadText").textContent = file.name;
+  img.onload=()=>{
+    image=img;
+    $("fileName").textContent=file.name;
     URL.revokeObjectURL(url);
     generate();
   };
 
-  img.onerror = () => {
-    $("status").textContent = "Image could not be loaded";
+  img.onerror=()=>{
+    $("status").textContent="Image could not be loaded";
     URL.revokeObjectURL(url);
   };
 
-  img.src = url;
+  img.src=url;
 }
 
-$("fileInput").addEventListener("change", event => {
-  loadImage(event.target.files[0]);
+$("fileInput").addEventListener("change",e=>{
+  loadImage(e.target.files[0]);
 });
 
-const preview = $("preview");
+const dropArea=$("preview");
 
-preview.addEventListener("dragover", event => {
-  event.preventDefault();
-  preview.style.borderColor = "#9b7bff";
+dropArea.addEventListener("dragover",e=>{
+  e.preventDefault();
+  dropArea.style.borderColor="#9b7bff";
 });
 
-preview.addEventListener("dragleave", () => {
-  preview.style.borderColor = "";
+dropArea.addEventListener("dragleave",()=>{
+  dropArea.style.borderColor="";
 });
 
-preview.addEventListener("drop", event => {
-  event.preventDefault();
-  preview.style.borderColor = "";
-  loadImage(event.dataTransfer.files[0]);
+dropArea.addEventListener("drop",e=>{
+  e.preventDefault();
+  dropArea.style.borderColor="";
+  loadImage(e.dataTransfer.files[0]);
 });
 
-function getCharacterColor(r,g,b) {
-  switch(settings.color) {
-    case "monochrome": return settings.textColor;
-    case "green": return "#35ff78";
-    case "purple": return "#b99aff";
-    case "red": return "#ff5656";
-    default: return `rgb(${r},${g},${b})`;
+function getCharacterColor(r,g,b){
+  switch(settings.color){
+    case "mono":
+      return settings.textColor;
+    case "green":
+      return "#35ff78";
+    case "purple":
+      return "#b99aff";
+    case "blue":
+      return "#43c9ff";
+    case "red":
+      return "#ff5757";
+    default:
+      return `rgb(${r},${g},${b})`;
   }
 }
 
-function generate() {
-  if(!image) {
-    $("status").textContent = "Upload an image first";
+function generate(){
+  if(!image){
+    $("status").textContent="Upload an image first";
     return;
   }
 
-  stopAnimation();
+  stopLoop();
   readSettings();
 
-  const width = settings.resolution;
-  const font = settings.font;
+  const width=settings.resolution;
+  const aspect=image.height/image.width;
 
-  outputCtx.font = `${font}px monospace`;
-  const charWidth = outputCtx.measureText("M").width * settings.cellWidth;
-  const charHeight = font * settings.cellHeight;
+  const height=Math.max(
+    1,
+    Math.round(
+      width*aspect*0.5*
+      settings.cellHeight/settings.cellWidth
+    )
+  );
 
-  const height = Math.max(1, Math.round(
-    width * image.height / image.width * charWidth / charHeight
-  ));
-
-  sourceCanvas.width = width;
-  sourceCanvas.height = height;
+  sourceCanvas.width=width;
+  sourceCanvas.height=height;
 
   sourceCtx.clearRect(0,0,width,height);
   sourceCtx.drawImage(image,0,0,width,height);
 
   let pixels;
 
-  try {
-    pixels = sourceCtx.getImageData(0,0,width,height).data;
-  } catch(error) {
-    $("status").textContent = "Unable to read this image";
-    console.error(error);
+  try{
+    pixels=sourceCtx.getImageData(
+      0,0,width,height
+    ).data;
+  }catch(error){
+    $("status").textContent="Could not read image pixels";
     return;
   }
 
-  rows = [];
-  const chars = settings.chars;
+  grid=[];
 
-  for(let y=0;y<height;y++) {
-    const row = [];
+  const characters=settings.chars;
 
-    for(let x=0;x<width;x++) {
-      const index = (y*width+x)*4;
+  for(let y=0;y<height;y++){
+    const row=[];
 
-      const r = pixels[index];
-      const g = pixels[index+1];
-      const b = pixels[index+2];
+    for(let x=0;x<width;x++){
+      const i=(y*width+x)*4;
 
-      let brightness = 0.299*r + 0.587*g + 0.114*b;
+      const r=pixels[i];
+      const g=pixels[i+1];
+      const b=pixels[i+2];
 
-      brightness = (brightness-128)*(settings.contrast/100)
-        + 128 + settings.brightness;
+      let brightness=
+        0.299*r+0.587*g+0.114*b;
 
-      brightness = Math.max(0,Math.min(255,brightness));
+      brightness=
+        (brightness-128)*(settings.contrast/100)
+        +128+settings.brightness;
 
-      if(settings.invert) brightness = 255-brightness;
+      brightness=Math.max(0,Math.min(255,brightness));
 
-      const charIndex = Math.round(
-        brightness/255*(chars.length-1)
+      if(settings.invert){
+        brightness=255-brightness;
+      }
+
+      const index=Math.round(
+        brightness/255*(characters.length-1)
       );
 
       row.push({
-        char: chars[charIndex],
-        color: getCharacterColor(r,g,b)
+        char:characters[index],
+        color:getCharacterColor(r,g,b)
       });
     }
 
-    rows.push(row);
+    grid.push(row);
   }
 
-  outputCanvas.width = Math.ceil(width*charWidth);
-  outputCanvas.height = Math.ceil(height*charHeight);
+  const cw=settings.font*settings.cellWidth;
+  const ch=settings.font*settings.cellHeight;
 
-  outputCanvas.style.display = "block";
-  outputCanvas.style.maxWidth = "100%";
-  outputCanvas.style.height = "auto";
+  outputCanvas.width=Math.ceil(width*cw);
+  outputCanvas.height=Math.ceil(height*ch);
 
-  generated = true;
+  ctx.font=`${settings.font}px monospace`;
+  ctx.textBaseline="top";
+  ctx.textAlign="left";
 
-  $("playBtn").disabled = false;
-  $("replayBtn").disabled = false;
-  $("pngBtn").disabled = false;
-  $("txtBtn").disabled = false;
-  $("copyBtn").disabled = false;
+  $("preview").innerHTML="";
+  $("preview").appendChild(outputCanvas);
 
-  renderComplete();
+  $("playBtn").disabled=false;
+  $("pauseBtn").disabled=false;
+  $("resetBtn").disabled=false;
+  $("pngBtn").disabled=false;
+  $("txtBtn").disabled=false;
+  $("copyBtn").disabled=false;
 
-  $("status").textContent = `${width} × ${height} characters generated`;
+  $("status").textContent=
+    `Image generated: ${width} × ${height}`;
+
+  elapsedTime=0;
+  startAnimation();
 }
 
-function clearCanvas() {
-  outputCtx.clearRect(0,0,outputCanvas.width,outputCanvas.height);
+function paintBackground(){
+  ctx.clearRect(0,0,outputCanvas.width,outputCanvas.height);
 
-  if(!settings.transparent) {
-    outputCtx.fillStyle = settings.background;
-    outputCtx.fillRect(0,0,outputCanvas.width,outputCanvas.height);
-  }
-}
-
-function drawRow(y,opacity=1) {
-  const charWidth = outputCanvas.width/rows[0].length;
-  const charHeight = outputCanvas.height/rows.length;
-
-  outputCtx.font = `${settings.font}px monospace`;
-  outputCtx.textBaseline = "top";
-  outputCtx.textAlign = "left";
-
-  const row = rows[y];
-
-  for(let x=0;x<row.length;x++) {
-    outputCtx.globalAlpha = opacity;
-    outputCtx.fillStyle = row[x].color;
-    outputCtx.fillText(row[x].char,x*charWidth,y*charHeight);
-  }
-
-  outputCtx.globalAlpha = 1;
-}
-
-function renderComplete() {
-  if(!rows.length) return;
-
-  clearCanvas();
-
-  for(let y=0;y<rows.length;y++) {
-    drawRow(y);
+  if(!settings.transparent){
+    ctx.fillStyle=settings.background;
+    ctx.fillRect(
+      0,0,outputCanvas.width,outputCanvas.height
+    );
   }
 }
 
-function playAnimation() {
-  if(!generated || !rows.length) return;
+function renderFrame(time){
+  paintBackground();
 
-  stopAnimation();
+  const cw=settings.font*settings.cellWidth;
+  const ch=settings.font*settings.cellHeight;
+
+  const intensity=settings.intensity;
+  const frequency=settings.frequency/5;
+  const speed=settings.speed/5;
+
+  const t=time*speed;
+
+  for(let y=0;y<grid.length;y++){
+    const row=grid[y];
+
+    for(let x=0;x<row.length;x++){
+      const item=row[x];
+
+      let dx=0;
+      let dy=0;
+      let opacity=1;
+
+      const phase=
+        x*0.12*frequency+
+        y*0.045*frequency;
+
+      if(settings.animation==="water"){
+        dy=Math.sin(phase-t)*intensity;
+        dx=Math.cos(phase*0.7-t*0.7)*intensity*0.20;
+      }
+
+      else if(settings.animation==="floating"){
+        dy=
+          Math.sin(t*0.8+x*0.09+y*0.06)
+          *intensity*0.8;
+
+        dx=
+          Math.cos(t*0.65+y*0.08+x*0.04)
+          *intensity*0.35;
+      }
+
+      else if(settings.animation==="ripple"){
+        const cx=grid[0].length/2;
+        const cy=grid.length/2;
+
+        const distance=Math.sqrt(
+          Math.pow(x-cx,2)+Math.pow(y-cy,2)
+        );
+
+        const wave=distance*0.13*frequency-t;
+
+        dy=Math.sin(wave)*intensity;
+        dx=Math.cos(wave)*intensity*0.65;
+      }
+
+      else if(settings.animation==="drift"){
+        dx=Math.sin(t*0.5+phase)*intensity;
+        dy=Math.cos(t*0.65+phase)*intensity;
+      }
+
+      else if(settings.animation==="wave"){
+        dy=Math.sin(x*0.08*frequency-t)*intensity;
+      }
+
+      ctx.globalAlpha=opacity;
+      ctx.fillStyle=item.color;
+
+      ctx.fillText(
+        item.char,
+        x*cw+dx,
+        y*ch+dy
+      );
+    }
+  }
+
+  ctx.globalAlpha=1;
+}
+
+function animationLoop(timestamp){
+  if(!playing)return;
+
+  if(!startTime)startTime=timestamp;
+
+  elapsedTime=(timestamp-startTime)/1000;
+
+  renderFrame(elapsedTime);
+
+  animationFrame=requestAnimationFrame(animationLoop);
+}
+
+function startAnimation(){
+  stopLoop();
   readSettings();
-  clearCanvas();
 
-  if(settings.animation === "instant") {
-    renderComplete();
-    $("status").textContent = "Animation complete";
+  if(!grid.length)return;
+
+  startTime=0;
+  playing=true;
+
+  $("status").textContent="Animation playing";
+
+  if(settings.animation==="static"){
+    renderFrame(0);
+    playing=false;
+    $("status").textContent="Static image ready";
     return;
   }
 
-  let lastTarget = 0;
-  const totalRows = rows.length;
+  animationFrame=requestAnimationFrame(animationLoop);
+}
 
-  // Higher speed means shorter total animation time.
-  const duration = 9000 / settings.speed + 700;
-  const startTime = performance.now();
+function pauseAnimation(){
+  if(!playing)return;
 
-  $("status").textContent = "Animation playing...";
+  stopLoop();
+  renderFrame(elapsedTime);
+  $("status").textContent="Animation paused";
+}
 
-  function frame(now) {
-    const progress = Math.min(1,(now-startTime)/duration);
-    const target = Math.min(
-      totalRows,
-      Math.ceil(progress*totalRows)
-    );
+function restartAnimation(){
+  elapsedTime=0;
+  startAnimation();
+}
 
-    if(settings.animation === "scan") {
-      // Keep completed rows visible and highlight the moving scan row.
-      for(let y=lastTarget;y<target;y++) drawRow(y);
+function downloadBlob(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
 
-      if(target>0) {
-        const scanY = Math.min(totalRows-1,target-1);
-        const charHeight = outputCanvas.height/totalRows;
+  a.href=url;
+  a.download=filename;
+  a.click();
 
-        outputCtx.fillStyle = "rgba(155,123,255,0.28)";
-        outputCtx.fillRect(
-          0,scanY*charHeight,outputCanvas.width,charHeight
-        );
-      }
-    } else {
-      for(let y=lastTarget;y<target;y++) {
-        if(settings.animation === "fade") {
-          drawRow(y,0.3);
-        } else {
-          drawRow(y);
-        }
-      }
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function exportPNG(){
+  if(!grid.length)return;
+
+  // Export the current animated frame.
+  renderFrame(elapsedTime);
+
+  outputCanvas.toBlob(blob=>{
+    if(blob){
+      downloadBlob(blob,"animated-ascii-frame.png");
     }
+  },"image/png");
+}
 
-    lastTarget = target;
+function exportTXT(){
+  if(!grid.length)return;
 
-    if(progress < 1) {
-      animationId = requestAnimationFrame(frame);
-    } else {
-      renderComplete();
-      animationId = null;
-      $("status").textContent = "Animation complete";
-    }
+  const text=grid.map(row=>
+    row.map(item=>item.char).join("")
+  ).join("\n");
+
+  downloadBlob(
+    new Blob([text],{type:"text/plain"}),
+    "ascii-artwork.txt"
+  );
+}
+
+async function copyASCII(){
+  if(!grid.length)return;
+
+  const text=grid.map(row=>
+    row.map(item=>item.char).join("")
+  ).join("\n");
+
+  try{
+    await navigator.clipboard.writeText(text);
+    $("status").textContent="ASCII copied";
+  }catch(error){
+    $("status").textContent="Clipboard permission unavailable";
   }
-
-  animationId = requestAnimationFrame(frame);
-}
-
-function getText() {
-  return rows.map(row => row.map(item => item.char).join("")).join("\n");
-}
-
-function download(blob,filename) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = filename;
-  link.click();
-
-  setTimeout(() => URL.revokeObjectURL(url),1000);
 }
 
 $("generateBtn").addEventListener("click",generate);
-$("playBtn").addEventListener("click",playAnimation);
-$("replayBtn").addEventListener("click",playAnimation);
+$("playBtn").addEventListener("click",startAnimation);
+$("pauseBtn").addEventListener("click",pauseAnimation);
+$("resetBtn").addEventListener("click",restartAnimation);
+$("pngBtn").addEventListener("click",exportPNG);
+$("txtBtn").addEventListener("click",exportTXT);
+$("copyBtn").addEventListener("click",copyASCII);
 
-$("pngBtn").addEventListener("click",() => {
-  if(!generated) return;
+// Regenerate the character grid when image appearance settings change.
+const imageControls=[
+  "resolution","cellWidth","cellHeight","fontSize",
+  "charSet","brightness","contrast","colorMode",
+  "background","textColor","invert","transparent"
+];
 
-  stopAnimation();
-  renderComplete();
+imageControls.forEach(id=>{
+  $(id).addEventListener("change",()=>{
+    readSettings();
+    if(image)generate();
+  });
 
-  outputCanvas.toBlob(blob => {
-    if(blob) download(blob,"ascii-artwork.png");
-  },"image/png");
-});
-
-$("txtBtn").addEventListener("click",() => {
-  if(!generated) return;
-
-  download(
-    new Blob([getText()],{type:"text/plain;charset=utf-8"}),
-    "ascii-artwork.txt"
-  );
-});
-
-$("copyBtn").addEventListener("click",async() => {
-  if(!generated) return;
-
-  try {
-    await navigator.clipboard.writeText(getText());
-    $("status").textContent = "ASCII copied successfully";
-  } catch(error) {
-    $("status").textContent = "Clipboard permission unavailable";
+  if($(id).type==="range"){
+    $(id).addEventListener("input",()=>{
+      readSettings();
+    });
   }
 });
 
-// Use one event listener per control to avoid duplicate generation.
-const settingIds = [
-  "resolution","cellWidth","cellHeight","fontSize","charSet",
-  "brightness","contrast","colorMode","background","textColor",
-  "animationType","speed","invert","transparent"
+// Animation settings update without rebuilding the ASCII image.
+const animationControls=[
+  "animationType","speed","intensity","frequency"
 ];
 
-settingIds.forEach(id => {
-  $(id).addEventListener("input",() => {
+animationControls.forEach(id=>{
+  $(id).addEventListener("input",()=>{
     readSettings();
-    if(image) generate();
+    if(grid.length && playing){
+      startAnimation();
+    }
+  });
+
+  $(id).addEventListener("change",()=>{
+    readSettings();
+    if(grid.length){
+      startAnimation();
+    }
   });
 });
 
