@@ -1,76 +1,72 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced ASCII Generator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCII Studio HD</title>
 
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#090b12;color:#eee;
- font-family:Arial,sans-serif;
+ margin:0;background:#080a12;color:#eee;
+ font-family:Inter,Arial,sans-serif;
 }
 header{
- padding:24px;text-align:center;
- background:#111522;border-bottom:1px solid #292e40;
+ padding:25px;text-align:center;
+ background:#111629;border-bottom:1px solid #30364c;
 }
-header h1{margin:0;font-size:28px}
+header h1{margin:0;font-size:30px}
 header p{color:#999}
-.container{
- max-width:1250px;margin:auto;padding:22px;
-}
+main{max-width:1400px;margin:auto;padding:22px}
 .layout{
- display:grid;grid-template-columns:310px 1fr;
- gap:20px;
+ display:grid;grid-template-columns:300px 1fr;gap:20px
 }
 .panel{
- background:#131827;border:1px solid #292f42;
- border-radius:12px;padding:20px;
+ background:#121827;border:1px solid #29334b;
+ border-radius:13px;padding:19px;min-width:0
 }
 h3{margin-top:0}
 label{
- display:block;margin:17px 0 7px;color:#bbb;
- font-size:13px;
+ display:block;color:#b6bdd0;
+ font-size:13px;margin:16px 0 7px
 }
 input,select,button{
- width:100%;padding:11px;
- border-radius:7px;border:1px solid #343b50;
- background:#0c1020;color:white;
+ width:100%;padding:11px;border-radius:7px;
+ background:#0b1020;color:#fff;
+ border:1px solid #39445f;
 }
-input[type=range]{padding:0;accent-color:#9b75ff}
-input[type=color]{height:42px}
+input[type=range]{padding:0;accent-color:#a78bfa}
+input[type=color]{height:40px;padding:3px}
 button{
- background:#7955df;border:0;
- cursor:pointer;font-weight:bold;
- margin-top:12px;
+ background:#7958dc;border:0;
+ font-weight:bold;cursor:pointer;margin-top:10px
 }
-button:hover{background:#9475f5}
-button.secondary{background:#292f42}
+button:hover{background:#9677f5}
+button:disabled{opacity:.4;cursor:not-allowed}
+.secondary{background:#303950}
 .upload{
- border:2px dashed #515b79;padding:25px;
- text-align:center;border-radius:10px;
- cursor:pointer;color:#aaa;
+ border:2px dashed #657091;padding:23px;
+ border-radius:9px;text-align:center;
+ cursor:pointer;color:#b9c2dc
 }
-.preview{
- min-height:450px;background:#050609;
- border-radius:10px;padding:15px;
- overflow:auto;text-align:center;
+.stage{
+ background:#03050a;border-radius:10px;
+ overflow:auto;min-height:400px;
+ display:flex;align-items:center;
+ justify-content:center;padding:15px
 }
-canvas{max-width:100%;height:auto}
-#asciiOutput{
- display:none;white-space:pre;
- text-align:left;font-family:monospace;
- font-size:5px;line-height:1;
-}
+#output{display:block;max-width:100%;height:auto}
 .actions{
  display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin-top:15px;
+ gap:9px;margin-top:15px
 }
-.status{color:#a58aff;font-size:12px}
-footer{text-align:center;padding:25px;color:#777}
-@media(max-width:750px){
+.status{font-size:12px;color:#b69cff;margin-top:14px}
+.small{font-size:11px;color:#818da8}
+.section{
+ margin-top:22px;padding-top:12px;
+ border-top:1px solid #30364c
+}
+@media(max-width:800px){
  .layout{grid-template-columns:1fr}
  .actions{grid-template-columns:1fr 1fr}
 }
@@ -80,121 +76,155 @@ footer{text-align:center;padding:25px;color:#777}
 <body>
 
 <header>
-<h1>✦ Advanced ASCII Generator</h1>
-<p>Transform Any Image Into ASCII Art</p>
+<h1>✦ ASCII STUDIO HD</h1>
+<p>High Resolution · Full Color · Animated ASCII Art</p>
 </header>
 
-<div class="container">
+<main>
 <div class="layout">
 
-<!-- SETTINGS -->
+<!-- CONTROL PANEL -->
 <section class="panel">
-<h3>⚙ Settings</h3>
+<h3>⚙ Creative Controls</h3>
 
-<div class="upload" id="dropZone">
-📁 Click or Drop Your Image Here
-<input type="file" id="upload" accept="image/*" hidden>
+<div class="upload" id="drop">
+📁 Upload or Drop Image
+<input type="file" id="file" accept="image/*" hidden>
 </div>
 
-<label>ASCII Resolution / Width</label>
-<input type="range" id="width" min="40" max="250" value="120">
-<span id="widthValue">120</span>
+<p class="small">Supports JPG, PNG, WEBP</p>
 
-<label>Character Set</label>
+<div class="section">
+<h3>Resolution</h3>
+
+<label>Character Width</label>
+<input id="width" type="range" min="60" max="400" value="180">
+<div class="small" id="widthVal">180 characters</div>
+
+<label>Character Height Ratio</label>
+<input id="ratio" type="range" min="30" max="80" value="48">
+</div>
+
+<div class="section">
+<h3>Characters</h3>
+
+<label>Character Style</label>
 <select id="charset">
-<option value="@%#*+=-:. ">Standard ASCII</option>
-<option value="█▓▒░ ">Blocks</option>
-<option value="MWNXK0Okxdolc:,. ">Detailed Shading</option>
+<option value="@%#*+=-:. ">Detailed Standard</option>
+<option value="█▓▒░ ">Block Shading</option>
+<option value="MWNXK0Okxdolc:,. ">Fine Shading</option>
 <option value="0123456789">Numbers</option>
 <option value="ABCDEFGHIJKLMNOPQRSTUVWXYZ">Letters</option>
-<option value=" .:-=+*#%@">Reverse Standard</option>
+<option value=" .:-=+*#%@">Reverse Density</option>
+<option value="CUSTOM">Custom</option>
 </select>
 
 <label>Custom Characters</label>
-<input id="custom" placeholder="Enter your own characters">
+<input id="custom" value="@%#*+=-:. " maxlength="100">
+</div>
+
+<div class="section">
+<h3>Color & Lighting</h3>
 
 <label>Color Mode</label>
-<select id="mode">
-<option value="bw">Black & White</option>
-<option value="color">Original Colors</option>
-<option value="green">Matrix Green</option>
-<option value="purple">Purple Theme</option>
+<select id="colorMode">
+<option value="original">Original Photo Colors</option>
+<option value="vibrant">Vibrant Colors</option>
+<option value="grayscale">Grayscale</option>
+<option value="matrix">Matrix Green</option>
+<option value="neon">Neon Purple</option>
 </select>
+
+<label>Color Intensity</label>
+<input id="saturation" type="range" min="0" max="200" value="100">
 
 <label>Brightness</label>
-<input type="range" id="brightness" min="-100" max="100" value="0">
+<input id="brightness" type="range" min="-100" max="100" value="0">
 
 <label>Contrast</label>
-<input type="range" id="contrast" min="0" max="200" value="100">
+<input id="contrast" type="range" min="0" max="200" value="110">
 
-<label>Invert Image</label>
-<select id="invert">
-<option value="no">No</option>
-<option value="yes">Yes</option>
+<label>Background</label>
+<input id="background" type="color" value="#03050a">
+</div>
+
+<div class="section">
+<h3>Animation</h3>
+
+<label>Animation Effect</label>
+<select id="animation">
+<option value="reveal">Progressive Reveal</option>
+<option value="scan">Scanning Effect</option>
+<option value="fade">Fade In</option>
+<option value="none">No Animation</option>
 </select>
 
-<label>Background Color</label>
-<input type="color" id="bg" value="#050609">
+<label>Animation Speed</label>
+<input id="speed" type="range" min="1" max="30" value="12">
 
 <label>Font Size</label>
-<input type="range" id="fontSize" min="4" max="16" value="7">
+<input id="font" type="range" min="4" max="18" value="8">
 
-<button id="generate">Generate ASCII Art</button>
-<button class="secondary" id="reset">Reset Settings</button>
+<label>Invert Brightness</label>
+<select id="invert">
+<option value="no">Off</option>
+<option value="yes">On</option>
+</select>
+</div>
 
-<p class="status" id="status">Waiting for image...</p>
+<button id="generate">✦ Generate ASCII</button>
+<button id="stop" class="secondary">Stop Animation</button>
+<button id="reset" class="secondary">Reset Settings</button>
+
+<div class="status" id="status">Upload an image to start.</div>
 </section>
 
-<!-- OUTPUT -->
+<!-- PREVIEW -->
 <section class="panel">
-<h3>🖼 Live Preview</h3>
+<h3>HD Preview</h3>
 
-<div class="preview" id="preview">
-<canvas id="canvas"></canvas>
-<pre id="asciiOutput"></pre>
+<div class="stage" id="stage">
+<canvas id="output"></canvas>
 </div>
 
 <div class="actions">
-<button id="copy">Copy ASCII</button>
+<button id="png">Download HD PNG</button>
 <button id="txt">Download TXT</button>
-<button id="png">Download PNG</button>
+<button id="copy" class="secondary">Copy ASCII</button>
 </div>
+
+<p class="small">
+Rendering takes place locally in your browser.
+Larger resolutions require more memory and processing.
+</p>
 </section>
 
 </div>
-</div>
-
-<footer>
-Advanced ASCII Generator · Free Browser Tool
-</footer>
+</main>
 
 <script>
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-const upload=$("upload");
-const canvas=$("canvas");
-const ctx=canvas.getContext("2d",{willReadFrequently:true});
-const output=$("asciiOutput");
-const preview=$("preview");
+const canvas=$("output");
+const ctx=canvas.getContext("2d");
 
-let image=null;
-let ascii="";
-let colorData=[];
+let img=null;
+let rows=[];
+let asciiText="";
+let animationFrame=null;
+let renderId=0;
 
-$("dropZone").onclick=()=>upload.click();
+$("drop").onclick=()=>$("file").click();
 
-$("dropZone").ondragover=e=>{
+$("drop").ondragover=e=>e.preventDefault();
+
+$("drop").ondrop=e=>{
  e.preventDefault();
- $("dropZone").style.borderColor="#a58aff";
+ if(e.dataTransfer.files[0])loadImage(e.dataTransfer.files[0]);
 };
 
-$("dropZone").ondrop=e=>{
- e.preventDefault();
- if(e.dataTransfer.files[0]) loadImage(e.dataTransfer.files[0]);
-};
-
-upload.onchange=e=>{
- if(e.target.files[0]) loadImage(e.target.files[0]);
+$("file").onchange=e=>{
+ if(e.target.files[0])loadImage(e.target.files[0]);
 };
 
 function loadImage(file){
@@ -204,173 +234,292 @@ function loadImage(file){
  }
 
  const url=URL.createObjectURL(file);
- const img=new Image();
+ const image=new Image();
 
- img.onload=()=>{
-  image=img;
+ image.onload=()=>{
+  img=image;
   URL.revokeObjectURL(url);
-  $("status").textContent="Image loaded successfully!";
+  $("status").textContent=
+   `Loaded: ${image.width} × ${image.height}`;
   generate();
  };
 
- img.src=url;
+ image.onerror=()=>{
+  URL.revokeObjectURL(url);
+  alert("Unable to load this image.");
+ };
+
+ image.src=url;
 }
 
 $("width").oninput=()=>{
- $("widthValue").textContent=$("width").value;
- if(image) generate();
+ $("widthVal").textContent=$("width").value+" characters";
 };
 
-["charset","mode","brightness","contrast",
-"invert","bg","fontSize"].forEach(id=>{
- $(id).addEventListener("input",()=>{
-  if(image) generate();
- });
-});
+function getColor(r,g,b,gray){
+ const mode=$("colorMode").value;
+ const saturation=+$("saturation").value/100;
 
-function generate(){
- if(!image)return;
+ const avg=(r+g+b)/3;
+ r=avg+(r-avg)*saturation;
+ g=avg+(g-avg)*saturation;
+ b=avg+(b-avg)*saturation;
 
- const width=+$("width").value;
- const ratio=image.height/image.width;
- const height=Math.max(1,Math.floor(width*ratio*0.48));
-
- canvas.width=width;
- canvas.height=height;
-
- ctx.drawImage(image,0,0,width,height);
-
- const pixels=ctx.getImageData(0,0,width,height).data;
-
- let chars=$("custom").value || $("charset").value;
- if(!chars.length) chars="@%#*+=-:. ";
-
- ascii="";
- colorData=[];
-
- const mode=$("mode").value;
  const brightness=+$("brightness").value;
  const contrast=+$("contrast").value/100;
- const invert=$("invert").value==="yes";
+
+ const adjust=v=>Math.max(0,Math.min(255,
+  (v-128)*contrast+128+brightness
+ ));
+
+ r=adjust(r);
+ g=adjust(g);
+ b=adjust(b);
+
+ if($("invert").value==="yes"){
+  r=255-r;g=255-g;b=255-b;
+ }
+
+ if(mode==="grayscale"){
+  return `rgb(${gray},${gray},${gray})`;
+ }
+
+ if(mode==="matrix")return "#39ff75";
+ if(mode==="neon")return "#bd80ff";
+
+ if(mode==="vibrant"){
+  r=Math.min(255,r*1.2);
+  g=Math.min(255,g*1.2);
+  b=Math.min(255,b*1.2);
+ }
+
+ return `rgb(${Math.round(r)},${Math.round(g)},${Math.round(b)})`;
+}
+
+function generate(){
+ if(!img){
+  alert("Please upload an image first.");
+  return;
+ }
+
+ stopAnimation();
+
+ const id=++renderId;
+
+ const width=+$("width").value;
+ const ratio=+$("ratio").value/100;
+ const height=Math.max(1,Math.round(
+  width*img.height/img.width*ratio
+ ));
+
+ const temp=document.createElement("canvas");
+ temp.width=width;
+ temp.height=height;
+
+ const tctx=temp.getContext("2d",{
+  willReadFrequently:true
+ });
+
+ tctx.drawImage(img,0,0,width,height);
+
+ const pixels=tctx.getImageData(
+  0,0,width,height
+ ).data;
+
+ let chars=$("charset").value==="CUSTOM"
+  ? $("custom").value
+  : $("charset").value;
+
+ if(!chars)chars="@%#*+=-:. ";
+
+ rows=[];
+ asciiText="";
 
  for(let y=0;y<height;y++){
-  let line="";
+  let line=[];
 
   for(let x=0;x<width;x++){
    const i=(y*width+x)*4;
 
-   let r=pixels[i];
-   let g=pixels[i+1];
-   let b=pixels[i+2];
+   const r=pixels[i];
+   const g=pixels[i+1];
+   const b=pixels[i+2];
 
-   let gray=0.299*r+0.587*g+0.114*b;
+   let gray=.299*r+.587*g+.114*b;
 
-   gray=(gray-128)*contrast+128+brightness;
-   gray=Math.max(0,Math.min(255,gray));
+   const contrast=+$("contrast").value/100;
+   gray=Math.max(0,Math.min(255,
+    (gray-128)*contrast+128+ +$("brightness").value
+   ));
 
-   if(invert)gray=255-gray;
+   if($("invert").value==="yes")gray=255-gray;
 
    const index=Math.min(
     chars.length-1,
     Math.floor((255-gray)/256*chars.length)
    );
 
-   const char=chars[index];
+   const color=getColor(r,g,b,gray);
 
-   line+=char;
-
-   let color;
-
-   if(mode==="green") color="#39ff79";
-   else if(mode==="purple") color="#b68cff";
-   else if(mode==="bw"){
-    const v=Math.round(gray);
-    color=`rgb(${v},${v},${v})`;
-   }
-   else color=`rgb(${r},${g},${b})`;
-
-   colorData.push({char,color});
+   line.push({
+    char:chars[index],
+    color:color
+   });
   }
 
-  ascii+=line+"\n";
+  rows.push(line);
+  asciiText+=line.map(c=>c.char).join("")+"\n";
  }
 
- output.textContent=ascii;
- output.style.background=$("bg").value;
- output.style.fontSize=$("fontSize").value+"px";
- output.style.display="block";
- canvas.style.display="none";
+ const font=+$("font").value;
+ const cellWidth=font*.62;
+ const cellHeight=font*1.25;
 
- output.style.color=mode==="bw"?"white":"inherit";
+ canvas.width=Math.ceil(width*cellWidth);
+ canvas.height=Math.ceil(height*cellHeight);
 
- // Render colored characters
- if(mode!=="bw"){
-  output.innerHTML="";
-  let fragment=document.createDocumentFragment();
+ ctx.fillStyle=$("background").value;
+ ctx.fillRect(0,0,canvas.width,canvas.height);
 
-  colorData.forEach((item,index)=>{
-   const span=document.createElement("span");
-   span.textContent=item.char;
-   span.style.color=item.color;
-   fragment.appendChild(span);
-
-   if((index+1)%width===0)
-    fragment.appendChild(document.createTextNode("\n"));
-  });
-
-  output.appendChild(fragment);
- }
+ ctx.font=`${font}px monospace`;
+ ctx.textBaseline="top";
 
  $("status").textContent=
- `Generated: ${width} × ${height} characters`;
+  `Rendering ${width} × ${height} characters...`;
+
+ const effect=$("animation").value;
+
+ if(effect==="none"){
+  drawRows(height);
+  return;
+ }
+
+ let current=0;
+ const speed=+$("speed").value;
+
+ function animate(){
+  if(id!==renderId)return;
+
+  if(effect==="scan"){
+   ctx.fillStyle=$("background").value;
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   drawRows(current+1);
+  }
+  else if(effect==="fade"){
+   drawRows(current+1,.15);
+  }
+  else{
+   drawRows(current+1);
+  }
+
+  current+=Math.max(1,Math.ceil(speed/4));
+
+  if(current<height){
+   animationFrame=requestAnimationFrame(animate);
+  }else{
+   drawRows(height);
+   $("status").textContent=
+    `Complete! ${width} × ${height} HD ASCII characters`;
+  }
+ }
+
+ animate();
+}
+
+function drawRows(count,alpha=1){
+ const font=+$("font").value;
+ const cw=font*.62;
+ const ch=font*1.25;
+
+ for(let y=0;y<Math.min(count,rows.length);y++){
+  for(let x=0;x<rows[y].length;x++){
+   const cell=rows[y][x];
+
+   ctx.globalAlpha=alpha;
+   ctx.fillStyle=cell.color;
+
+   ctx.fillText(
+    cell.char,
+    x*cw,
+    y*ch
+   );
+  }
+ }
+
+ ctx.globalAlpha=1;
+}
+
+function stopAnimation(){
+ if(animationFrame!==null){
+  cancelAnimationFrame(animationFrame);
+  animationFrame=null;
+ }
 }
 
 $("generate").onclick=generate;
 
-$("custom").oninput=()=>{
- if(image)generate();
+$("stop").onclick=()=>{
+ stopAnimation();
+ $("status").textContent="Animation stopped.";
 };
 
-$("copy").onclick=async()=>{
- if(!ascii)return;
- await navigator.clipboard.writeText(ascii);
- $("status").textContent="ASCII copied!";
-};
-
-$("txt").onclick=()=>{
- if(!ascii)return;
- download(new Blob([ascii],{type:"text/plain"}),"ascii-art.txt");
+$("reset").onclick=()=>{
+ $("width").value=180;
+ $("widthVal").textContent="180 characters";
+ $("ratio").value=48;
+ $("charset").selectedIndex=0;
+ $("custom").value="@%#*+=-:. ";
+ $("colorMode").value="original";
+ $("saturation").value=100;
+ $("brightness").value=0;
+ $("contrast").value=110;
+ $("background").value="#03050a";
+ $("animation").value="reveal";
+ $("speed").value=12;
+ $("font").value=8;
+ $("invert").value="no";
+ if(img)generate();
 };
 
 $("png").onclick=()=>{
- if(!ascii)return;
+ if(!rows.length)return;
 
- const width=+$("width").value;
- const height=colorData.length/width;
- const font=+$("fontSize").value;
+ stopAnimation();
 
- const c=document.createElement("canvas");
- c.width=width*font*0.65;
- c.height=height*font*1.3;
+ const scale=3;
+ const temp=document.createElement("canvas");
 
- const cctx=c.getContext("2d");
- cctx.fillStyle=$("bg").value;
- cctx.fillRect(0,0,c.width,c.height);
+ temp.width=canvas.width*scale;
+ temp.height=canvas.height*scale;
 
- cctx.font=`${font}px monospace`;
- cctx.textBaseline="top";
+ const tctx=temp.getContext("2d");
 
- colorData.forEach((item,i)=>{
-  const x=i%width;
-  const y=Math.floor(i/width);
+ tctx.scale(scale,scale);
+ tctx.drawImage(canvas,0,0);
 
-  cctx.fillStyle=item.color;
-  cctx.fillText(item.char,x*font*0.65,y*font*1.3);
- });
+ temp.toBlob(blob=>{
+  if(blob)download(blob,"ascii-studio-hd.png");
+ },"image/png");
+};
 
- c.toBlob(blob=>{
-  if(blob)download(blob,"ascii-art.png");
- });
+$("txt").onclick=()=>{
+ if(!asciiText)return;
+
+ download(
+  new Blob([asciiText],{type:"text/plain"}),
+  "ascii-art.txt"
+ );
+};
+
+$("copy").onclick=async()=>{
+ if(!asciiText)return;
+
+ try{
+  await navigator.clipboard.writeText(asciiText);
+  $("status").textContent="ASCII copied successfully!";
+ }catch(e){
+  $("status").textContent="Clipboard unavailable in this browser.";
+ }
 };
 
 function download(blob,name){
@@ -379,22 +528,9 @@ function download(blob,name){
  a.href=url;
  a.download=name;
  a.click();
- URL.revokeObjectURL(url);
-}
 
-$("reset").onclick=()=>{
- $("width").value=120;
- $("widthValue").textContent=120;
- $("charset").selectedIndex=0;
- $("custom").value="";
- $("mode").value="bw";
- $("brightness").value=0;
- $("contrast").value=100;
- $("invert").value="no";
- $("bg").value="#050609";
- $("fontSize").value=7;
- if(image)generate();
-};
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 
 </script>
 </body>
